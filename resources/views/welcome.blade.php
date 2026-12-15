@@ -1,124 +1,93 @@
-@php
-    // ข้อมูลโปรไฟล์ แก้ไขได้ที่นี่ที่เดียว
-    $name       = 'Kaysinee Lahdee';
-    $nickname   = 'Plern';
-    $birthDate  = '2006-06-12'; // ปี-เดือน-วัน
-    $faculty    = 'Informatics, Software Engineering';
-    $university = 'Burapha University';
-    $photo      = 'images/profile.jpg'; // ไฟล์อยู่ที่ public/images/profile.jpg
-
-    // คำนวณอายุจากวันเกิดอัตโนมัติ
-    $age = \Carbon\Carbon::parse($birthDate)->age;
-
-    $info = [
-        'Name'          => $name,
-        'Nickname'      => $nickname,
-        'Date of Birth' => \Carbon\Carbon::parse($birthDate)->format('d/m/Y'),
-        'Age'           => $age,
-        'Faculty'       => $faculty,
-        'University'    => $university,
-    ];
-@endphp
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #2f386f;
-      --cream: #f4eee2;
-    }
+<html>
+    <head>
+        <title>Workshop #HTML-FORM</title>
+        <link rel="stylesheet" href="/css/mycss.css"/>
+    </head>
+    <body>
+        <style>
+            h1{
+                color: green;
+            }
+        </style>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        <h1>Workshop #HTML-FORM</h1>
 
-    body {
-      min-height: 100vh;
-      background: var(--cream);
-      font-family: "DM Sans", Arial, sans-serif;
-      color: var(--navy);
-    }
+       <form>
+        <table>
+            <tr>
+                <td><lable for="fname">ชื่อ</lable></td>
+                <td><input type="text" id="fname" name="fname"></td>
+            </tr>
+            <tr>
+                <td><lable for="lname">สกุล</label></td>
+                <td><input type="text" id="lname" name="lname"></td>
+            </tr>
+            <tr>
+                    <td><label for="bdate">วัน/เดือน/ปีเกิด</label></td>
+                    <td><input type="date" id="bdate" name="bdate"></td>
+                </tr>
+                <tr>
+                    <td><label for="age">อายุ</label></td>
+                    <td><input type="text" id="age" name="age"></td>
+                </tr>
+                <tr>
+                    <td>เพศ</td>
+                    <td>
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">ชาย</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">หญิง</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="photo">รูป</label></td>
+                    <td><input type="file" id="photo" name="photo"></td>
+                </tr>
+                <tr>
+                    <td><label for="address">ที่อยู่</label></td>
+                    <td><textarea id="address" name="address" rows="5" cols="23"></textarea></td>
+                </tr>
+                <tr>
+                    <td><label for="color">สีที่ชอบ</label></td>
+                    <td>
+                        <select id="color" name="color">
+                            <option value="red">สีแดง</option>
+                            <option value="green">สีเขียว</option>
+                            <option value="blue">สีน้ำเงิน</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>แนวเพลงที่ชอบ</td>
+                    <td>
+                        <input type="radio" id="forlife" name="music" value="forlife">
+                        <label for="forlife">เพื่อชีวิต</label>
+                        <input type="radio" id="lukthung" name="music" value="lukthung">
+                        <label for="lukthung">ลูกทุ่ง</label>
+                        <input type="radio" id="other" name="music" value="other">
+                        <label for="other">อื่นๆ</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <br>
+                        <input type="checkbox" id="consent" name="consent">
+                        <label for="consent">ยินยอมให้เก็บข้อมูล</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <br><br>
+                        <input type="reset" value="Reset">
+                    </td>
+                    <td>
+                        <br><br>
+                        <input type="submit" value="Submit">
+                    </td>
+                </tr>
+            </table>
+       </form>
 
-    header {
-      background: var(--navy);
-      border-radius: 0 0 24px 24px;
-      padding: 46px 60px;
-    }
-
-    header h1 {
-      color: #fff;
-      font-size: 100px;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 110px;
-      padding: 56px 60px;
-    }
-
-    .photo {
-      flex-shrink: 0;
-      width: 570px;
-      height: 766px;
-      border: 10px solid var(--navy);
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .info p {
-      font-size: 64px;
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    /* หน้าจอเล็ก: จัดรูปไว้ด้านบน ข้อมูลด้านล่าง */
-    @media (max-width: 1200px) {
-      header { padding: 24px 32px; }
-      header h1 { font-size: 56px; }
-      .profile {
-        flex-direction: column;
-        gap: 40px;
-        padding: 40px 32px;
-      }
-      .photo { width: 300px; height: 400px; border-width: 6px; }
-      .info p { font-size: 28px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>My Profile</h1>
-  </header>
-
-  <main class="profile">
-    <div class="photo">
-      <img src="{{ asset($photo) }}" alt="{{ $name }}">
-    </div>
-
-    <div class="info">
-      @foreach ($info as $label => $value)
-        <p>{{ $label }} : {{ $value }}</p>
-      @endforeach
-    </div>
-  </main>
-</body>
+    </body>
 </html>
-
