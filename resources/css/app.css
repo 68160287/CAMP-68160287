@@ -155,3 +155,133 @@ dd { font-size: clamp(16px, 1.45vw, 19px); font-weight: 600; }
     .detail { grid-template-columns: 32% 1fr; padding: 12px 0; }
     dt { font-size: .85rem; }
 }
+
+/* Welcome form */
+.workshop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: 100svh;
+    padding: 24px 16px;
+    font: 400 1rem/1.5 "Prompt", "Leelawadee UI", Tahoma, sans-serif;
+    accent-color: var(--berry);
+}
+
+.form-card {
+    width: min(100%, 720px);
+    min-width: 0;
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px var(--ink);
+    overflow: hidden;
+}
+
+.form-card header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: #ffe2e8;
+    border-bottom: 2px solid var(--ink);
+}
+
+.form-card header p {
+    color: var(--berry);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.form-card h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 700; }
+.form-card svg { width: min(28%, 110px); }
+
+.form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    padding: 24px 32px 28px;
+}
+
+.form-card .full { grid-column: 1 / -1; }
+.form-card form > label, .form-card legend { font-weight: 500; }
+.form-card label, .form-card fieldset { min-width: 0; }
+.form-card fieldset, .form-card legend { border: 0; padding: 0; margin: 0; }
+
+.form-card :is(input, select, textarea, button) {
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+
+.form-card :is(input:not([type=radio], [type=checkbox]), select, textarea) {
+    display: block;
+    margin-top: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: #fcfcff;
+    border: 1px solid #afb4ca;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.form-card :focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.form-card ::placeholder { color: #737891; }
+.form-card input[type=file] { padding: 5px; font-size: .875rem; }
+.form-card input::file-selector-button {
+    background: #ffe2e8;
+    color: var(--ink);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    margin-right: 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.form-card fieldset label, .form-card label:has([type=checkbox]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.form-card fieldset label { margin: 8px 10px 0 0; }
+.form-card :is([type=radio], [type=checkbox]) { width: 18px; height: 18px; margin: 0; }
+
+.form-card footer {
+    display: flex;
+    gap: 14px;
+    border-top: 1px dashed var(--rule);
+    padding-top: 18px;
+}
+
+.form-card button {
+    flex: 1;
+    padding: 10px 4px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.form-card button[type=submit] {
+    flex: 2;
+    background: var(--pink);
+    box-shadow: 3px 3px var(--ink);
+}
+
+.form-card button:hover { filter: brightness(.95); }
+.form-card button:active { transform: translateY(2px); box-shadow: none; }
+
+@media (max-width: 680px) {
+    .form-card header { padding: 16px 18px; }
+    .form-card form { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
+    .form-card button[type=submit] { flex: 1; }
+}
